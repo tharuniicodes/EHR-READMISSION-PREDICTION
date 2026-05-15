@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console - EHR Readmission Risk</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body class="dashboard-body">
+    <div id="particles-bg"></div>
+    <div class="grid-overlay"></div>
+    <nav class="navbar site-nav">
+        <div class="logo-area" style="cursor: pointer;" onclick="window.location.href='index.html'">
+            <div class="logo-icon"></div>
+            <div>
+                <h2 class="logo-title">EHR Readmission Risk</h2>
+                <div class="logo-subtitle">Admin Console</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="admin.html" class="nav-btn outline">Admin</a>
+            <span class="status-badge" id="api-health-badge">API: --</span>
+            <span class="status-badge" id="model-health-badge">Model: --</span>
+            <button id="logout-btn" class="nav-btn ghost" style="cursor:pointer;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container" style="max-width: 1500px;">
+        <header class="app-header animate-on-scroll">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
+                <div>
+                    <h1 class="page-title gradient-text">Admin Operations Dashboard</h1>
+                    <p class="subtitle">User governance, system visibility, model controls, and audit traceability.</p>
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <span class="status-badge" id="admin-status">Admin: Ready</span>
+                    <button class="nav-btn outline" id="refresh-all-btn">Refresh All</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="panel hover-lift animate-on-scroll delay-100">
+            <h2 class="panel-title">System Overview</h2>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Total Users</div>
+                    <div class="metric-value" id="kpi-total-users">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Total Patients</div>
+                    <div class="metric-value" id="kpi-total-patients">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Predictions Today</div>
+                    <div class="metric-value" id="kpi-preds-today">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Predictions (7d)</div>
+                    <div class="metric-value" id="kpi-preds-week">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Active Doctors</div>
+                    <div class="metric-value" id="kpi-active-doctors">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">High-Risk Patients</div>
+                    <div class="metric-value" id="kpi-high-risk">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Pending Approvals</div>
+                    <div class="metric-value" id="kpi-pending-approvals">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">System Uptime</div>
+                    <div class="metric-value" id="kpi-uptime">--</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel hover-lift animate-on-scroll delay-200">
+            <h2 class="panel-title">User Management</h2>
+            <div class="doctor-toolbar" style="margin-bottom:1rem;">
+                <div class="input-group">
+                    <label>Search</label>
+                    <input id="user-search" type="text" placeholder="Name or email">
+                </div>
+                <div class="input-group">
+                    <label>Role Filter</label>
+                    <select id="user-role-filter">
+                        <option value="all">All</option>
+                        <option value="admin">Admin</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="patient">Patient</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Status Filter</label>
+                    <select id="user-status-filter">
+                        <option value="all">All</option>
+                        <option value="pending">Pending Approval</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="active">Active + Approved</option>
+                    </select>
+                </div>
+            </div>
+            <div class="doctor-grid">
+                <div class="panel">
+                    <div class="table-card">
+                        <table class="data-table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h3 style="margin-top:0;">Selected User</h3>
+                    <div id="selected-user-summary" class="detail-card">Select a user to manage account controls.</div>
+                    <div class="detail-section">
+                        <h3>Account Status</h3>
+                        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                            <button class="nav-btn outline" id="approve-user-btn">Approve</button>
+                            <button class="nav-btn outline" id="reject-user-btn" style="border-color:var(--danger); color:var(--danger);">Reject</button>
+                            <button class="nav-btn outline" id="activate-user-btn">Activate</button>
+                            <button class="nav-btn outline" id="deactivate-user-btn" style="border-color:var(--danger); color:var(--danger);">Deactivate</button>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Role Assignment</h3>
+                        <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+                            <select id="selected-user-role">
+                                <option value="patient">Patient</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                            <button class="nav-btn solid" id="save-role-btn">Save Role</button>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Password Reset</h3>
+                        <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+                            <input id="selected-user-password" type="password" placeholder="New password">
+                            <button class="nav-btn outline" id="reset-password-btn">Reset Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel hover-lift animate-on-scroll delay-300">
+            <h2 class="panel-title">Model Management</h2>
+            <div class="doctor-grid">
+                <div class="panel">
+                    <div class="input-group">
+                        <label>Active Model</label>
+                        <select id="active-model-select"></select>
+                    </div>
+                    <div class="input-group" style="margin-top:0.8rem;">
+                        <label>Prediction Threshold (0-1)</label>
+                        <input id="prediction-threshold-input" type="number" min="0" max="1" step="0.01">
+                    </div>
+                    <div class="input-group" style="margin-top:0.8rem;">
+                        <label>Model Enabled</label>
+                        <select id="model-enabled-select">
+                            <option value="1">Enabled</option>
+                            <option value="0">Disabled</option>
+                        </select>
+                    </div>
+                    <button class="submit-btn" id="save-model-config-btn" style="margin-top:1rem;">Save Model Config</button>
+                </div>
+                <div class="panel">
+                    <h3 style="margin-top:0;">Model Performance</h3>
+                    <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val" id="metric-accuracy">--</span></div>
+                    <div class="stat-row"><span class="stat-label">AUC</span><span class="stat-val" id="metric-auc">--</span></div>
+                    <div class="stat-row"><span class="stat-label">F1</span><span class="stat-val" id="metric-f1">--</span></div>
+                    <div class="stat-row"><span class="stat-label">Precision</span><span class="stat-val" id="metric-precision">--</span></div>
+                    <div class="stat-row"><span class="stat-label">Recall</span><span class="stat-val" id="metric-recall">--</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel hover-lift animate-on-scroll delay-400">
+            <h2 class="panel-title">System Settings</h2>
+            <div class="doctor-toolbar">
+                <div class="input-group">
+                    <label>High-Risk Threshold (%)</label>
+                    <input id="high-risk-threshold-input" type="number" min="0" max="100" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Session Timeout (minutes)</label>
+                    <input id="session-timeout-input" type="number" min="5" step="5">
+                </div>
+                <div class="input-group">
+                    <label>Maintenance Mode</label>
+                    <select id="maintenance-mode-select">
+                        <option value="0">Off</option>
+                        <option value="1">On</option>
+                    </select>
+                </div>
+            </div>
+            <button class="submit-btn" id="save-settings-btn">Save Settings</button>
+        </section>
+
+        <section class="panel hover-lift animate-on-scroll delay-500">
+            <h2 class="panel-title">Audit Logs</h2>
+            <div class="doctor-toolbar" style="margin-bottom:1rem;">
+                <div class="input-group">
+                    <label>Action</label>
+                    <input id="audit-action-filter" type="text" placeholder="e.g. login">
+                </div>
+                <div class="input-group">
+                    <label>Status</label>
+                    <select id="audit-status-filter">
+                        <option value="">All</option>
+                        <option value="success">Success</option>
+                        <option value="failed">Failed</option>
+                        <option value="denied">Denied</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Actor Role</label>
+                    <select id="audit-role-filter">
+                        <option value="">All</option>
+                        <option value="admin">Admin</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="patient">Patient</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-card">
+                <table class="data-table" id="audit-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Action</th>
+                            <th>Actor</th>
+                            <th>Target</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel hover-lift animate-on-scroll delay-500">
+            <h2 class="panel-title">Patient Data Oversight</h2>
+            <div class="doctor-toolbar" style="margin-bottom:1rem;">
+                <div class="input-group">
+                    <label>Search</label>
+                    <input id="patient-record-search" type="text" placeholder="Name or email">
+                </div>
+                <div class="input-group">
+                    <label>Record Filter</label>
+                    <select id="patient-record-filter">
+                        <option value="all">All Records</option>
+                        <option value="flagged">Flagged Only</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Export</label>
+                    <button class="nav-btn outline" id="export-patient-csv-btn">Download CSV</button>
+                </div>
+            </div>
+            <div class="table-card">
+                <table class="data-table" id="patient-records-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Demographics</th>
+                            <th>Latest Risk</th>
+                            <th>Flag</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div>Admin console. For system governance and monitoring.</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="doctor.html">Doctor</a>
+                <a href="patient.html">Patient</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="admin.js?v=3"></script>
+    <script src="link-token.js?v=1"></script>
+</body>
+
+</html>

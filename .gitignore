@@ -1,0 +1,19 @@
+.DS_Store
+
+# Python virtual environments
+venv/
+venv312/
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local editor settings
+.idea/
+.vscode/
+
+# Local database
+users.db

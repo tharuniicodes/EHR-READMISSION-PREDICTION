@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About The AI - EHR Readmission Risk</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body class="site-body">
+    <div id="particles-bg"></div>
+    <div class="grid-overlay"></div>
+    <nav class="navbar site-nav">
+        <div class="logo-area" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <div class="logo-icon"></div>
+            <div>
+                <h2 class="logo-title">EHR Readmission Risk</h2>
+                <div class="logo-subtitle">Research Demo</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="about.html" class="nav-btn ghost">About</a>
+            <a href="dashboard.html" class="nav-btn ghost">Predict</a>
+            <a href="patient.html" class="nav-btn ghost">Patient EHR</a>
+            <a href="analytics.html" class="nav-btn ghost">Analytics</a>
+            <a href="contact.html" class="nav-btn ghost">Contact</a>
+            <!-- Keep Auth links visible on landing page -->
+            <a href="login.html" class="nav-btn outline" style="margin-left: 1rem;">Log In</a>
+            <a href="signup.html" class="nav-btn ghost">Sign Up</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 0;">
+        <div class="hero-grid" style="grid-template-columns: 1fr;">
+            <div class="hero-copy animate-on-scroll" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <div class="chip" style="margin-bottom: 1rem;">Model Architecture & Methodology</div>
+                <h1 class="hero-title" style="color:#ffffff;">Behind the Predictive Engine</h1>
+                <p class="hero-subtitle" style="margin: 0 auto;">A transparent look into the clinical problem, data
+                    pipelines, machine learning architecture, and fairness algorithms driving the hospital readmission
+                    predictions.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" id="overview">
+        <div class="section-inner animate-on-scroll">
+            <h2 class="section-title">The Healthcare Problem</h2>
+            <p class="section-subtitle">Why predict hospital readmissions?</p>
+            <div class="card pulse-glow" style="margin-bottom: 2rem;">
+                <p style="font-size: 1.1rem; line-height: 1.8;">Hospital readmissions within 30 days are a crucial
+                    indicator of care quality and patient stability post-discharge. The Centers for Medicare & Medicaid
+                    Services (CMS) penalize hospitals for excessive readmissions, particularly for conditions like heart
+                    failure and COPD. By proactively identifying which patients are most vulnerable to returning, care
+                    teams can intervene with targeted follow-up appointments, medication reconciliation, and home-health
+                    support.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt" id="data">
+        <div class="section-inner animate-on-scroll delay-100">
+            <h2 class="section-title">Dataset & Preprocessing</h2>
+            <p class="section-subtitle">Structured EHR encounter features mapping 100k+ clinical histories.</p>
+            <div class="card-grid">
+                <div class="card hover-lift">
+                    <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-database">
+                            <ellipse cx="12" cy="5" rx="9" ry="3" />
+                            <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                            <path d="M3 12A9 3 0 0 0 21 12" />
+                        </svg>
+                    </div>
+                    <h3 style="text-align: center;">The Data Source</h3>
+                    <p style="text-align: center; font-size: 0.95rem; color: var(--muted);">Extracted from 130 US
+                        hospitals (1999-2008), the dataset includes 50+ features covering demographics, diagnoses,
+                        medications, and clinical lab procedures.</p>
+                </div>
+                <div class="card hover-lift">
+                    <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-filter">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                        </svg>
+                    </div>
+                    <h3 style="text-align: center;">Cleaning Pipeline</h3>
+                    <p style="text-align: center; font-size: 0.95rem; color: var(--muted);">Extensive preprocessing
+                        removed dead-end encounters, imputed missing values via robust statistical strategies, and
+                        consolidated diagnostic codes.</p>
+                </div>
+                <div class="card hover-lift">
+                    <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-flask-conical">
+                            <path d="M10 2v7.31" />
+                            <path d="M14 9.3V2" />
+                            <path d="M8.5 2h7" />
+                            <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                            <path d="M5.52 16h12.96" />
+                        </svg>
+                    </div>
+                    <h3 style="text-align: center;">Feature Engineering</h3>
+                    <p style="text-align: center; font-size: 0.95rem; color: var(--muted);">Engineered temporal flags,
+                        aggregated total hospital visit histories, and quantified medication regimen shifts to capture
+                        patient instability risks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="model">
+        <div class="section-inner animate-on-scroll delay-200">
+            <h2 class="section-title">Model Architecture</h2>
+            <p class="section-subtitle">XGBoost Classifier with explainability layers.</p>
+            <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="card hover-lift">
+                    <h3>Why XGBoost?</h3>
+                    <p style="color: var(--muted);">Gradient boosted trees excel at handling mixed-type tabular data
+                        common in healthcare. It captures non-linear relationships (e.g., the intersection of age and
+                        specific medication increases) without requiring extensive polynomial feature generation.</p>
+                </div>
+                <div class="card hover-lift">
+                    <h3>Explainability Layer</h3>
+                    <p style="color: var(--muted);">Every prediction is routed through an explainability module to
+                        extract the top local feature contributions. This ensures the model acts as a "transparent box"
+                        decision support tool rather than a "black box" oracle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt" id="fairness">
+        <div class="section-inner animate-on-scroll delay-300">
+            <h2 class="section-title">Impact & Ethics</h2>
+            <p class="section-subtitle">Fairness evaluation across protected demographic attributes.</p>
+            <div class="table-card" style="margin-bottom: 2rem;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Protected Group</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>Subpopulation Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Female Patients</td>
+                            <td>0.178</td>
+                            <td>0.569</td>
+                            <td><span class="status-badge good" style="background:transparent;">Balanced</span></td>
+                        </tr>
+                        <tr>
+                            <td>Male Patients</td>
+                            <td>0.138</td>
+                            <td>0.660</td>
+                            <td><span class="status-badge good" style="background:transparent;">Balanced</span></td>
+                        </tr>
+                        <tr>
+                            <td>Age 65+ (Seniors)</td>
+                            <td>0.158</td>
+                            <td>0.605</td>
+                            <td><span class="status-badge warn" style="background:transparent;">Elevated Baseline
+                                    Risk</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="callout"
+                    style="margin-top: 1.5rem; background: rgba(239, 68, 68, 0.1); border-color: var(--danger); color: #fff;">
+                    <strong>Ethical Limitations:</strong> This model operates purely on structured claims/EHR data. It
+                    lacks crucial context from clinical notes, socio-economic determinants of health, and real-time
+                    vital signs. It is designed solely as a demonstration of technical pipeline feasibility and is
+                    strictly <strong>not for clinical use</strong>.
+                </p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="features.html" class="nav-btn outline">Review All Data Features Used</a>
+                <a href="performance.html" class="nav-btn solid" style="margin-left: 1rem;">View Full Model
+                    Performance</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div style="max-width:300px;">
+            <div style="font-family:'Fraunces',serif; font-size:1.1rem; color: #fff; margin-bottom:0.5rem;">EHR
+                Readmission Risk</div>
+            <div>Built for research demonstration. Not for clinical decision-making.</div>
+            <div style="margin-top:1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top:1rem;">
+                <strong>Tharuni priya Arava</strong><br>
+                KL University<br>
+                <div style="margin-top:0.4rem; display:flex; gap:0.5rem;">
+                    <a href="mailto:tharuniiarava@gmail.com" style="color:var(--primary-light);">Email</a> &middot;
+                    <a href="https://github.com/tharuniicodes" style="color:var(--primary-light);">GitHub</a> &middot;
+                    <a href="https://www.linkedin.com/in/tharuniarava/?skipRedirect=true" style="color:var(--primary-light);">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links"
+            style="flex-wrap: wrap; gap: 1rem; justify-content: flex-end; align-content: flex-start; max-width: 400px;">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Predict</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="performance.html">Performance</a>
+            <a href="features.html">Features</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+    <script src="content.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Particles Background
+            const container = document.getElementById('particles-bg');
+            if (container) {
+                for (let i = 0; i < 30; i++) {
+                    let p = document.createElement('div');
+                    p.className = 'particle';
+                    let size = Math.random() * 4 + 1;
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    p.style.animationDelay = (Math.random() * 10) + 's';
+                    container.appendChild(p);
+                }
+            }
+        });
+    </script>
+    <script src="link-token.js"></script>
+</body>
+
+</html>

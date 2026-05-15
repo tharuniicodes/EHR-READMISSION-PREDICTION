@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance - EHR Readmission Risk</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body class="site-body">
+    <div id="particles-bg"></div>
+    <div class="grid-overlay"></div>
+    <nav class="navbar site-nav">
+        <div class="logo-area" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <div class="logo-icon"></div>
+            <div>
+                <h2 class="logo-title">EHR Readmission Risk</h2>
+                <div class="logo-subtitle">Research Demo</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="about.html" class="nav-btn ghost">About</a>
+            <a href="dashboard.html" class="nav-btn ghost">Predict</a>
+            <a href="patient.html" class="nav-btn ghost">Patient EHR</a>
+            <a href="analytics.html" class="nav-btn ghost">Analytics</a>
+            <a href="contact.html" class="nav-btn ghost">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 0;">
+        <div class="hero-grid" style="grid-template-columns: 1fr;">
+            <div class="hero-copy animate-on-scroll" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <div class="chip" style="margin-bottom: 1rem;">Testing & Validation</div>
+                <h1 class="hero-title" style="color:#ffffff;">Model Performance</h1>
+                <p class="hero-subtitle" style="margin: 0 auto;">Detailed breakdown of evaluation metrics,
+                    classification reports, and predictive reliability profiles for the XGBoost architecture.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" id="performance">
+        <div class="section-inner animate-on-scroll delay-100">
+            <h2 class="section-title">Baseline Metrics</h2>
+            <p class="section-subtitle">Evaluated on a 20% held-out test split.</p>
+
+            <div class="metric-grid" style="margin-bottom: 3rem;">
+                <div class="metric-card hover-lift" style="border:1px solid rgba(59, 130, 246, 0.3);">
+                    <div class="metric-value" id="metric-auc" style="color:var(--primary-light);">0.635</div>
+                    <div class="metric-label">AUC ROC</div>
+                </div>
+                <div class="metric-card hover-lift">
+                    <div class="metric-value" id="metric-precision">0.159</div>
+                    <div class="metric-label">Precision</div>
+                </div>
+                <div class="metric-card hover-lift">
+                    <div class="metric-value" id="metric-recall">0.579</div>
+                    <div class="metric-label">Recall</div>
+                </div>
+                <div class="metric-card hover-lift">
+                    <div class="metric-value" id="metric-f1">0.249</div>
+                    <div class="metric-label">F1 Score</div>
+                </div>
+            </div>
+
+            <div class="table-card hover-lift" style="margin-bottom: 3rem;">
+                <h3 style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); margin:0;">Confusion Matrix
+                    <span
+                        style="font-size:0.9rem; font-weight:normal; color:var(--muted); margin-left:1rem;">(Threshold:
+                        0.45)</span></h3>
+                <table class="data-table">
+                    <thead style="background: rgba(15, 23, 42, 0.8);">
+                        <tr>
+                            <th></th>
+                            <th>Predicted No Readmission</th>
+                            <th>Predicted Readmission</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:600; color:var(--primary-light);">Actual No</td>
+                            <td id="cm-tn">11,127 <span style="font-size:0.85rem; color:var(--muted);">(True
+                                    Negatives)</span></td>
+                            <td id="cm-fp">6,956 <span style="font-size:0.85rem; color:var(--muted);">(False
+                                    Positives)</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--primary-light);">Actual Yes</td>
+                            <td id="cm-fn">957 <span style="font-size:0.85rem; color:var(--muted);">(False
+                                    Negatives)</span></td>
+                            <td id="cm-tp">1,314 <span style="font-size:0.85rem; color:var(--muted);">(True
+                                    Positives)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="plot-grid">
+                <div class="plot-card hover-lift"
+                    style="display:flex; flex-direction:column; background:rgba(15, 23, 42, 0.7); border:1px solid var(--border); border-radius:12px; padding:1.5rem;">
+                    <h3>ROC Curve</h3>
+                    <p style="color:var(--muted); margin-bottom: 1rem; font-size:0.9rem;">Illustrates the diagnostic
+                        ability of the binary classifier.</p>
+                    <div style="background:#fff; border-radius:8px; padding:0.5rem; overflow:hidden;">
+                        <img src="roc_curve.png" alt="ROC curve" style="width:100%; height:auto; display:block;" />
+                    </div>
+                </div>
+                <div class="plot-card hover-lift"
+                    style="display:flex; flex-direction:column; background:rgba(15, 23, 42, 0.7); border:1px solid var(--border); border-radius:12px; padding:1.5rem;">
+                    <h3>Calibration Curve</h3>
+                    <p style="color:var(--muted); margin-bottom: 1rem; font-size:0.9rem;">Compares predicted
+                        probabilities with true observed frequencies.</p>
+                    <div style="background:#fff; border-radius:8px; padding:0.5rem; overflow:hidden;">
+                        <img src="calibration_curve.png" alt="Calibration curve"
+                            style="width:100%; height:auto; display:block;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div style="max-width:300px;">
+            <div style="font-family:'Fraunces',serif; font-size:1.1rem; color: #fff; margin-bottom:0.5rem;">EHR
+                Readmission Risk</div>
+            <div>Built for research demonstration. Not for clinical decision-making.</div>
+            <div style="margin-top:1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top:1rem;">
+                <strong>Tharuni priya Arava</strong><br>
+                KL University<br>
+                <div style="margin-top:0.4rem; display:flex; gap:0.5rem;">
+                    <a href="mailto:tharuniiarava@gmail.com" style="color:var(--primary-light);">Email</a> &middot;
+                    <a href="https://github.com/tharuniicodes" style="color:var(--primary-light);">GitHub</a> &middot;
+                    <a href="https://www.linkedin.com/in/tharuniarava/?skipRedirect=true" style="color:var(--primary-light);">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links"
+            style="flex-wrap: wrap; gap: 1rem; justify-content: flex-end; align-content: flex-start; max-width: 400px;">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Predict</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="performance.html">Performance</a>
+            <a href="features.html">Features</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+    <script src="metrics.js"></script>
+    <script src="content.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('particles-bg');
+            if (container) {
+                for (let i = 0; i < 30; i++) {
+                    let p = document.createElement('div');
+                    p.className = 'particle';
+                    let size = Math.random() * 4 + 1;
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    p.style.animationDelay = (Math.random() * 10) + 's';
+                    container.appendChild(p);
+                }
+            }
+        });
+    </script>
+    <script src="link-token.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EHR Readmission Risk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body class="auth-body">
+    <div class="auth-split">
+        <div class="auth-left">
+            <div class="auth-left-inner">
+                <div class="auth-logo-mark">
+                    <div class="auth-logo-text">EHR</div>
+                </div>
+                <h2 style="color:#e2e8f0; margin:0 0 0.5rem 0; font-family:'Inter',sans-serif; font-size:1.6rem;">EHR Readmission Risk</h2>
+                <p style="color:#94a3b8; margin:0; font-size:0.95rem; letter-spacing:0.02em;">Clinical Decision Support Portal</p>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-card panel">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to access the research dashboard.</p>
+            <form id="login-form">
+                <div class="role-hint">Select Login Type</div>
+                <div class="role-selector" id="login-role-selector">
+                    <label class="role-pill active">
+                        <input type="radio" name="loginRole" value="patient" checked>
+                        Patient Login
+                    </label>
+                    <label class="role-pill">
+                        <input type="radio" name="loginRole" value="doctor">
+                        Doctor Login
+                    </label>
+                    <label class="role-pill">
+                        <input type="radio" name="loginRole" value="admin">
+                        Admin Login
+                    </label>
+                </div>
+                <div class="input-group">
+                    <label>Enter Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-group" style="margin-bottom: 0.5rem;">
+                    <label>Enter Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div id="auth-error" class="error-msg hidden"></div>
+                <button type="submit" class="submit-btn" style="margin-top: 1rem;">Login</button>
+            </form>
+            <p class="auth-link">Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="auth.js?v=4"></script>
+    <script src="link-token.js"></script>
+</body>
+
+</html>

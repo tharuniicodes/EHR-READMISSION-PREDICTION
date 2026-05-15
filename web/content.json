@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "title": "Predict 30-day readmission risk with transparent, explainable signals.",
+    "subtitle": "A clean, research-focused interface that shows data lineage, model metrics, fairness checks, and API reproducibility."
+  },
+  "overview": {
+    "goal": "Identify high-risk readmissions early to support resource planning and care management.",
+    "data": "Structured EHR encounter features with demographic and utilization signals.",
+    "deliverable": "FastAPI backend + web dashboard with explainability, fairness checks, and reproducibility."
+  },
+  "preprocessing": {
+    "cleaning": "Handled missing values, normalized categorical encodings, and removed inconsistent records.",
+    "features": "Created total visits, combined procedures, and encoded medication change behavior.",
+    "splits": "Train/validation/test separation with reproducible random seeds for auditability."
+  },
+  "limitations": "Limitations: single dataset, limited clinical context, no causal inference.",
+  "api": {
+    "signup": "Create a user account",
+    "login": "Authenticate and return token",
+    "predict": "Return risk, probability, and top reasons"
+  }
+}

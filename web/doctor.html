@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - EHR Readmission Risk</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body class="dashboard-body">
+    <nav class="navbar site-nav">
+        <div class="logo-area" style="cursor: pointer;" onclick="window.location.href='index.html'">
+            <div class="logo-icon"></div>
+            <div>
+                <h2 class="logo-title">EHR Readmission Risk</h2>
+                <div class="logo-subtitle">Doctor Workspace</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="doctor.html" class="nav-btn outline">Doctor</a>
+            <span class="status-badge" id="session-status">Session: Active</span>
+            <span class="status-badge good">Role: Doctor</span>
+            <button id="logout-btn" class="nav-btn ghost" style="cursor:pointer;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="page-title">Doctor Command Center</h1>
+            <p class="subtitle">Prioritize high-risk patients, review drivers, and trigger follow-ups.</p>
+        </header>
+
+        <section class="panel">
+            <div class="doctor-toolbar">
+                <div class="input-group">
+                    <label>Risk Filter</label>
+                    <select id="risk-filter">
+                        <option value="all">All</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Sort By</label>
+                    <select id="sort-by">
+                        <option value="risk">Risk Score</option>
+                        <option value="last_visit">Last Visit</option>
+                        <option value="name">Patient Name</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Search</label>
+                    <input id="patient-search" type="text" placeholder="Search patient" />
+                </div>
+            </div>
+
+            <div class="doctor-grid">
+                <div class="panel">
+                    <h2 class="panel-title">Patient Queue</h2>
+                    <div class="table-card">
+                        <table class="data-table" id="patient-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Risk</th>
+                                    <th>Last Visit</th>
+                                    <th>Last Prediction</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 class="panel-title">Patient Detail</h2>
+                    <div class="detail-card" id="patient-detail">
+                        <p class="subtitle">Select a patient to view details.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Readmission Risk Timeline</h3>
+                        <canvas id="risk-timeline" height="140"></canvas>
+                        <div class="timeline-toggle">
+                            <button class="pill-btn active" data-window="30">30 Days</button>
+                            <button class="pill-btn" data-window="90">90 Days</button>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Recent Encounters</h3>
+                        <ul class="bullet-list" id="encounter-list"></ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Top Contributing Factors</h3>
+                        <ul class="bullet-list" id="factor-list"></ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Recommended Interventions</h3>
+                        <ul class="bullet-list" id="intervention-list"></ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Care Plan Notes</h3>
+                        <textarea id="care-notes" rows="3" placeholder="Add care plan note..."></textarea>
+                        <button class="nav-btn outline" id="save-note">Save Note</button>
+                        <ul class="bullet-list" id="note-list"></ul>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="nav-btn solid" id="run-prediction">Run Prediction</button>
+                        <button class="nav-btn outline" id="create-followup">Create Follow-up</button>
+                        <button class="nav-btn ghost" id="flag-care">Flag Care Coordinator</button>
+                        <button class="nav-btn ghost" id="download-report">Download Patient Report</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">Alerts <span class="badge" id="alert-count">0</span></h2>
+            <ul class="alert-list" id="alert-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">Reporting</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Caseload Summary</h3>
+                    <p id="caseload-summary">—</p>
+                </div>
+                <div class="card">
+                    <h3>Export</h3>
+                    <p>Download a CSV report for the current queue.</p>
+                    <button class="nav-btn outline" id="export-csv">Download CSV</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div>Doctor workspace. Not for clinical decision-making.</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Predict</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="doctor.js?v=2"></script>
+    <script src="link-token.js?v=1"></script>
+</body>
+
+</html>

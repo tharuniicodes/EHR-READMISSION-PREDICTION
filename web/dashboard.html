@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Engine - EHR Readmission Risk</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body class="dashboard-body">
+    <div id="particles-bg"></div>
+    <div class="grid-overlay"></div>
+    <nav class="navbar site-nav">
+        <div class="logo-area" style="cursor: pointer;" onclick="window.location.href='index.html'">
+            <div class="logo-icon"></div>
+            <div>
+                <h2 class="logo-title">EHR Readmission Risk</h2>
+                <div class="logo-subtitle">Research Dashboard</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="about.html" class="nav-btn ghost">About</a>
+            <a href="dashboard.html" class="nav-btn outline">Predict</a>
+            <a href="patient.html" class="nav-btn ghost">Patient EHR</a>
+            <a href="analytics.html" class="nav-btn ghost">Analytics</a>
+            <a href="contact.html" class="nav-btn ghost">Contact</a>
+
+            <button id="logout-btn" class="nav-btn ghost" style="cursor:pointer; margin-left:1rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container" style="max-width: 1400px;">
+        <header class="app-header animate-on-scroll">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+                <div>
+                    <h1 class="page-title gradient-text">Prediction Engine</h1>
+                    <p class="subtitle" id="hero-subtitle">Enter patient demographics and utilization signals to compute
+                        the 30-day readmission risk probability.</p>
+                </div>
+                <div style="display:flex; gap: 0.5rem;">
+                    <span class="status-badge" id="api-status" style="background:transparent;">API: Checking</span>
+                    <span class="status-badge" id="model-status" style="background:transparent;">Model: Checking</span>
+                    <span class="status-badge" id="session-status" style="background:transparent;">Session:
+                        Active</span>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 2rem; display: flex; gap: 1rem; align-items: center; background: rgba(59, 130, 246, 0.05); border: 1px solid var(--border); padding: 1rem; border-radius: 12px; flex-wrap: wrap;">
+                <span style="font-weight: 600; color: var(--primary-light);">Auto-Fill Demo:</span>
+                <button type="button" class="nav-btn outline" style="border:1px solid var(--safe); color:var(--safe);"
+                    onclick="fillPatient('low')">Low Risk Patient</button>
+                <button type="button" class="nav-btn outline" style="border:1px solid #f59e0b; color:#f59e0b;"
+                    onclick="fillPatient('medium')">Medium Risk Patient</button>
+                <button type="button" class="nav-btn outline"
+                    style="border:1px solid var(--danger); color:var(--danger);" onclick="fillPatient('high')">High Risk
+                    Patient</button>
+            </div>
+        </header>
+
+        <main class="main-content animate-on-scroll delay-100">
+            <section class="form-section panel hover-lift">
+                <h2 class="panel-title">Patient Encounter Inputs</h2>
+                <form id="prediction-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Age Range</label>
+                            <select name="age" required>
+                                <option value="[0-10)">[0-10)</option>
+                                <option value="[10-20)">[10-20)</option>
+                                <option value="[20-30)">[20-30)</option>
+                                <option value="[30-40)">[30-40)</option>
+                                <option value="[40-50)">[40-50)</option>
+                                <option value="[50-60)" selected>[50-60)</option>
+                                <option value="[60-70)">[60-70)</option>
+                                <option value="[70-80)">[70-80)</option>
+                                <option value="[80-90)">[80-90)</option>
+                                <option value="[90-100)">[90-100)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Gender</label>
+                            <select name="gender" required>
+                                <option value="Female">Female</option>
+                                <option value="Male" selected>Male</option>
+                                <option value="Unknown/Invalid">Unknown/Invalid</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Race</label>
+                            <select name="race" required>
+                                <option value="Caucasian" selected>Caucasian</option>
+                                <option value="AfricanAmerican">African American</option>
+                                <option value="Hispanic">Hispanic</option>
+                                <option value="Asian">Asian</option>
+                                <option value="Other">Other</option>
+                                <option value="Unknown">Unknown</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Medication Change</label>
+                            <select name="change" required>
+                                <option value="No">No</option>
+                                <option value="Ch">Yes</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Diabetes Medication</label>
+                            <select name="diabetesMed" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Time In Hosp. (days)</label>
+                            <input type="number" name="time_in_hospital" min="1" max="30" value="5" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Lab Procedures</label>
+                            <input type="number" name="num_lab_procedures" min="0" value="40" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Procedures</label>
+                            <input type="number" name="num_procedures" min="0" value="1" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Total Medications</label>
+                            <input type="number" name="num_medications" min="0" value="10" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Outpatient Visits</label>
+                            <input type="number" name="number_outpatient" min="0" value="0" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Emergency Visits</label>
+                            <input type="number" name="number_emergency" min="0" value="0" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Inpatient Visits</label>
+                            <input type="number" name="number_inpatient" min="0" value="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="predict-btn" style="margin-top:2rem;">
+                        <span>Compute Probability Score</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                    <p class="callout"
+                        style="text-align:center; background:transparent; border:none; margin-top:1rem; opacity:0.7;">
+                        Secure API Connection: Port 8000</p>
+                </form>
+            </section>
+
+            <section class="results-section panel hover-lift" id="results-panel">
+                <h2 class="panel-title">Model Inference</h2>
+                <div class="risk-card pulse-glow" id="risk-card" style="border:1px solid rgba(255,255,255,0.2);">
+                    <div class="risk-label" id="risk-label">Standby</div>
+                    <div class="risk-prob" style="margin-top:1rem;">Probability: <span id="risk-prob-value">-.--%</span>
+                    </div>
+                    <div class="risk-prob">Threshold: <span id="threshold-value">-.--</span></div>
+                </div>
+
+                <div id="clinical-recommendation"
+                    style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius:12px; padding: 1.5rem; margin-bottom: 2rem; display:none;">
+                    <h4 style="color:var(--primary-light); margin-bottom:0.75rem; font-family:'Fraunces', serif;">
+                        Clinical Recommendation</h4>
+                    <p id="rec-text" style="font-size:0.95rem; line-height:1.6; color:#fff;"></p>
+                </div>
+
+                <div class="reasons-container">
+                    <h3
+                        style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; margin-bottom:1rem;">
+                        Explainability (Top Drivers)</h3>
+                    <ul class="reasons-list" id="reasons-list">
+                        <li class="reason-item" style="color:var(--muted); justify-content:center;">Awaiting
+                            prediction...</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div style="max-width:300px;">
+                <div style="font-family:'Fraunces',serif; font-size:1.1rem; color: #fff; margin-bottom:0.5rem;">EHR
+                    Readmission Risk</div>
+                <div>Built for research demonstration. Not for clinical decision-making.</div>
+                <div style="margin-top:1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top:1rem;">
+                    <strong>Tharuni priya Arava</strong><br>
+                    KL University<br>
+                    <div style="margin-top:0.4rem; display:flex; gap:0.5rem;">
+                        <a href="mailto:tharuniiarava@gmail.com" style="color:var(--primary-light);">Email</a> &middot;
+                        <a href="https://github.com/tharuniicodes" style="color:var(--primary-light);">GitHub</a> &middot;
+                        <a href="https://www.linkedin.com/in/tharuniarava/?skipRedirect=true" style="color:var(--primary-light);">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-links"
+                style="flex-wrap: wrap; gap: 1rem; justify-content: flex-end; align-content: flex-start; max-width: 400px;">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="dashboard.html">Predict</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="performance.html">Performance</a>
+                <a href="features.html">Features</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- App Logic Scripts -->
+    <script>
+        function fillPatient(type) {
+            const form = document.getElementById('prediction-form');
+            if (type === 'low') {
+                form.age.value = '[30-40)';
+                form.gender.value = 'Female';
+                form.race.value = 'Caucasian';
+                form.change.value = 'No';
+                form.diabetesMed.value = 'No';
+                form.time_in_hospital.value = 2;
+                form.num_lab_procedures.value = 15;
+                form.num_procedures.value = 0;
+                form.num_medications.value = 5;
+                form.number_outpatient.value = 0;
+                form.number_emergency.value = 0;
+                form.number_inpatient.value = 0;
+            } else if (type === 'high') {
+                form.age.value = '[80-90)';
+                form.gender.value = 'Female';
+                form.race.value = 'Asian';
+                form.change.value = 'Ch';
+                form.diabetesMed.value = 'Yes';
+                form.time_in_hospital.value = 25;
+                form.num_lab_procedures.value = 52;
+                form.num_procedures.value = 3;
+                form.num_medications.value = 52;
+                form.number_outpatient.value = 20;
+                form.number_emergency.value = 5;
+                form.number_inpatient.value = 10;
+            } else if (type === 'medium') {
+                form.age.value = '[50-60)';
+                form.gender.value = 'Male';
+                form.race.value = 'Caucasian';
+                form.change.value = 'No';
+                form.diabetesMed.value = 'Yes';
+                form.time_in_hospital.value = 5;
+                form.num_lab_procedures.value = 40;
+                form.num_procedures.value = 1;
+                form.num_medications.value = 12;
+                form.number_outpatient.value = 1;
+                form.number_emergency.value = 0;
+                form.number_inpatient.value = 1;
+            }
+
+            // Flash effect
+            form.parentElement.style.boxShadow = "0 0 40px rgba(59, 130, 246, 0.4)";
+            form.parentElement.style.borderColor = "var(--primary-light)";
+            setTimeout(() => {
+                form.parentElement.style.boxShadow = "var(--shadow-sm)";
+                form.parentElement.style.borderColor = "var(--border)";
+            }, 600);
+        }
+
+        // Add an observer to patch app.js dynamically to show Clinical Recommendations
+        const targetNode = document.getElementById('risk-label');
+        if (targetNode) {
+            const config = { childList: true, characterData: true, subtree: true };
+            const callback = function (mutationsList, observer) {
+                const recBox = document.getElementById('clinical-recommendation');
+                const recText = document.getElementById('rec-text');
+                const risk = targetNode.innerText.toLowerCase();
+
+                if (risk.includes('high')) {
+                    recBox.style.display = 'block';
+                    recBox.style.borderColor = 'var(--danger)';
+                    recBox.style.boxShadow = '0 0 20px rgba(239, 68, 68, 0.2)';
+                    recText.innerHTML = "<strong>Mandatory Review:</strong> Flag this patient for complex case management prior to discharge. Schedule primary care follow-up within 72 hours and enroll in remote monitoring.";
+                } else if (risk.includes('low')) {
+                    recBox.style.display = 'block';
+                    recBox.style.borderColor = 'var(--safe)';
+                    recBox.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.2)';
+                    recText.innerHTML = "<strong>Standard Discharge:</strong> Proceed with standard discharge protocols. Routine follow-up scheduled.";
+                } else if (risk !== 'standby' && risk !== 'risk unknown') {
+                    // Assume anything else is Medium / Warning
+                    recBox.style.display = 'block';
+                    recBox.style.borderColor = '#f59e0b';
+                    recBox.style.boxShadow = '0 0 20px rgba(245, 158, 11, 0.2)';
+                    recText.innerHTML = "<strong>Moderate Watch:</strong> Schedule primary care follow-up within 7-14 days. Ensure medication reconciliation is fully understood by patient.";
+                }
+            };
+            new MutationObserver(callback).observe(targetNode, config);
+        }
+    </script>
+    <script src="app.js?v=2"></script>
+    <script src="metrics.js"></script>
+    <script src="content.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('particles-bg');
+            if (container) {
+                for (let i = 0; i < 30; i++) {
+                    let p = document.createElement('div');
+                    p.className = 'particle';
+                    let size = Math.random() * 4 + 1;
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    p.style.animationDelay = (Math.random() * 10) + 's';
+                    container.appendChild(p);
+                }
+            }
+        });
+    </script>
+    <script src="link-token.js"></script>
+</body>
+
+</html>
